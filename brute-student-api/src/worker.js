@@ -15,6 +15,14 @@ function requireGet(request, response, next) {
   next();
 }
 
+app.get("/", (_request, response) => {
+  return response.redirect("/status");
+});
+
+app.get("/status", (_request, response) => {
+  return response.json({ status: "ok" });
+});
+
 app.all(/^\/hello-world$/, (request, response) => {
   if (request.method !== "GET") {
     return response.status(404).json({ error: "Not found" });

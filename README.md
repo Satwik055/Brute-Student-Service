@@ -9,7 +9,7 @@ JavaScript API for the Brute Android app. It runs on Cloudflare Workers and uses
 | GET | `/students?page=1&limit=20` | List students with pagination |
 | GET | `/students/search?q=example` | Search for students by name |
 | GET | `/students/{id}` | Get one student by internal numeric ID |
-| GET | `/hello-world` | Verify a deployment. Returns `Hello World` as plain text |
+| GET | `/status` | Verify a deployment. Returns `{"status":"ok"}` as JSON |
 
 The student endpoints return JSON. Pagination starts at page 1. The default limit is 20, and the maximum is 100. The list response includes `hasMore`. Search matches names case-insensitively and returns IDs you can pass to the detail route.
 
@@ -24,7 +24,7 @@ The student endpoints return JSON. Pagination starts at page 1. The default limi
    npx wrangler deploy
    ```
 
-5. Open the Worker URL printed by Wrangler and append `/hello-world`. A successful check returns `Hello World`.
+5. Open the Worker URL printed by Wrangler and append `/status`. A successful check returns `{"status":"ok"}`.
 
 Commit and push the changes to preserve them in GitHub. If Cloudflare Workers Builds is connected to this repository, pushes to the configured production branch deploy automatically.
 

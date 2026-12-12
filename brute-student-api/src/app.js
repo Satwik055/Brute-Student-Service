@@ -10,11 +10,6 @@ app.disable("etag");
 app.get("/", (_request, response) => response.redirect("/status"));
 app.get("/status", (_request, response) => response.json({ status: "ok" }));
 
-app.get(/^\/hello-world$/, (request, response, next) => {
-  if (request.method === "HEAD") return next();
-  return response.type("text/plain").send("Hello World");
-});
-
 app.use(createStudentRouter(() => env.DB));
 
 app.use((_request, response) => {

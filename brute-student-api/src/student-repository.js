@@ -31,7 +31,7 @@ export function findStudent(db, id) {
   return db
     .prepare(`
       SELECT
-        id, student_id, student_name, enrollment_no, roll,
+        id, student_id, student_name, enrollment_no, roll, password,
         email, phone, address, dob, gender, category,
         father_name, mother_name, admission_date, session,
         student_type, time_taken

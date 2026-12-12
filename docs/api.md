@@ -1,12 +1,12 @@
 # Brute Student Service API
 
-The Brute Android app uses this API to list students, search by name, and retrieve student details. The API runs on Cloudflare Workers with Cloudflare D1. Routes have no version prefix.
+The Brute Android app uses this API to list students, search by name, and retrieve student details. The API runs on Cloudflare Workers with Cloudflare D1. All API routes use the `/api/v1` prefix. Update clients before deployment. The old unversioned paths return 404.
 
 Use your Worker deployment URL as the base URL. The examples below use fictional data.
 
 ## List students
 
-`GET /students?page=1&limit=2`
+`GET /api/v1/students?page=1&limit=2`
 
 | Parameter | Default | Description |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Results are ordered by internal ID. If `hasMore` is true, increment `page` and k
 
 ## Search students
 
-`GET /students/search?q=Rahul%20Example`
+`GET /api/v1/students/search?q=Rahul%20Example`
 
 The required `q` parameter matches a literal substring of the student name, ignoring case. The API trims surrounding whitespace. URL-encode spaces and other special characters in query values.
 
@@ -47,7 +47,7 @@ Results are ordered by student name and then internal ID. A valid search with no
 
 ## Get student details
 
-`GET /students/42`
+`GET /api/v1/students/42`
 
 Use the positive integer `id` from the search response. The database ID is distinct from the school identifiers `student_id`, `roll`, and `enrollment_no`. Keep those values as strings to preserve leading zeros.
 
@@ -79,7 +79,7 @@ The internal `id` is a number. Other student fields are text or `null`.
 
 ## Verify a deployment
 
-`GET /status`
+`GET /api/v1/status`
 
 **200 OK** · `application/json; charset=utf-8`
 

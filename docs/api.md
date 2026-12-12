@@ -79,12 +79,12 @@ The internal `id` is a number. Other student fields are text or `null`.
 
 ## Verify a deployment
 
-`GET /hello-world`
+`GET /status`
 
-**200 OK** · `text/plain; charset=utf-8`
+**200 OK** · `application/json; charset=utf-8`
 
-```text
-Hello World
+```json
+{"status":"ok"}
 ```
 
 This route confirms the deployed Worker responds. To verify D1 access, also call a student route using a test deployment with fictional records.

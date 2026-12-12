@@ -1,6 +1,6 @@
 {
   "name": "brute-student-api",
-  "main": "src/worker.js",
+  "main": "src/app.js",
   "workers_dev": true,
   "preview_urls": false,
   "compatibility_date": "2026-12-12",

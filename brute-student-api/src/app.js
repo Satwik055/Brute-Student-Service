@@ -7,10 +7,10 @@ const app = express();
 app.disable("x-powered-by");
 app.disable("etag");
 
-app.get("/", (_request, response) => response.redirect("/status"));
-app.get("/status", (_request, response) => response.json({ status: "ok" }));
+app.get("/", (_request, response) => response.redirect("/api/v1/status"));
+app.get("/api/v1/status", (_request, response) => response.json({ status: "ok" }));
 
-app.use(createStudentRouter(() => env.DB));
+app.use("/api/v1", createStudentRouter(() => env.DB));
 
 app.use((_request, response) => {
   response.status(404).json({ error: "Not found" });
